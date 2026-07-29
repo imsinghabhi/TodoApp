@@ -42,7 +42,7 @@ export const SplashScreen: React.FC = () => {
         </LinearGradient>
 
         <Text style={styles.title}>TaskFlow</Text>
-        <Text style={styles.subtitle}>Organize your day, Instagram style</Text>
+        <Text style={styles.subtitle}>Organize your day......</Text>
 
         <ActivityIndicator
           size="small"
