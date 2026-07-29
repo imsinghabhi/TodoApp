@@ -1,97 +1,112 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 📸 TodoGram - Instagram-Themed Todo Manager App
 
-# Getting Started
+A modern, high-performance **Instagram-themed Todo Manager application** built using **React Native CLI (TypeScript)** (No Expo). Featuring Instagram's clean white aesthetic, gradient buttons, rounded cards, persistent Firebase Email/Password authentication, and offline-first local data persistence with `AsyncStorage`.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+## ✨ Features
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+- **📸 Instagram UI Aesthetic**: Clean white theme (`#FFFFFF`), Instagram gradient action buttons, rounded inputs & cards, bottom tab navigation with active gradient indicators.
+- **🔐 Firebase Authentication**: Email & Password sign-up and log-in powered by `@react-native-firebase/auth` with persistent user sessions.
+- **💾 Local Persistence (`AsyncStorage`)**: Per-user scoped storage (`@todo_lists_{userId}` & `@todo_items_{userId}`) for instant offline access and full offline persistence after app restarts.
+- **🎯 Todo Lists CRUD**: Create, edit, favorite, filter, search, and delete custom Todo Lists with custom colors and icons.
+- **✅ Task Items CRUD**: Manage individual tasks inside lists with priority levels (`Low`, `Medium`, `High`), smooth completion checkmarks, and bulk clear operations.
+- **📊 Instagram Story Stats Bar**: Visual top story circles showcasing active lists count, completed tasks, pending items, and total completion percentage.
+- **👤 Profile & Settings**: Instagram-styled profile view displaying user stats, verified Firebase session badge, data reset, and logout options.
+- **🛡️ Protected Navigation**: State-driven navigation stack switching seamlessly between Auth Stack (Login/SignUp) and Main Tab Navigation.
+- **📱 Responsive & Animated**: Smooth loading overlays, empty states, and modal confirmation dialogs for safe deletions.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+---
 
-```sh
-# Using npm
-npm start
+## 🏗️ Project Architecture
 
-# OR using Yarn
-yarn start
+```
+TodoApp/
+├── src/
+│   ├── components/
+│   │   ├── common/             # Reusable UI (GradientButton, IGInput, Icon, ConfirmDialog, LoadingOverlay, EmptyState)
+│   │   ├── instagram/          # Instagram UI (IGHeader, IGStatsBar)
+│   │   └── todo/               # Todo Components (TodoListCard, TodoItemRow, AddListModal, AddItemModal)
+│   ├── constants/              # theme.ts (Colors, Gradients, Typography), storageKeys.ts
+│   ├── context/                # AuthContext.tsx, TodoContext.tsx
+│   ├── navigation/             # RootNavigator, AuthNavigator, MainTabNavigator, types.ts
+│   ├── screens/
+│   │   ├── auth/               # SplashScreen, LoginScreen, SignUpScreen
+│   │   └── main/               # HomeScreen, TodoDetailsScreen, ProfileScreen
+│   ├── services/               # firebaseAuthService.ts, storageService.ts
+│   ├── types/                  # auth.types.ts, todo.types.ts, navigation.types.ts
+│   └── utils/                  # validators.ts, dateUtils.ts
+├── android/                    # Native Android project files & google-services.json
+├── App.tsx                     # Main App entry wrapping Providers & Navigation
+├── package.json
+└── README.md
 ```
 
-## Step 2: Build and run your app
+---
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## 🚀 Setup & Run Instructions
 
-### Android
+### Prerequisites
 
-```sh
-# Using npm
+Ensure you have the following installed on your machine:
+- **Node.js**: `>= 22.11.0`
+- **JDK**: JDK 17
+- **Android Studio**: Android SDK (Target API 36) & Android Emulator or physical device with USB debugging enabled.
+
+### 1. Clone & Install Dependencies
+
+```bash
+git clone <repository-url>
+cd TodoApp
+npm install
+```
+
+### 2. Firebase Configuration
+
+Firebase Authentication is configured via `@react-native-firebase/app` and `@react-native-firebase/auth`.
+
+- Make sure `google-services.json` is placed inside `android/app/google-services.json`.
+- Ensure Email/Password Authentication provider is enabled in your Firebase Console under **Authentication > Sign-in method**.
+
+### 3. Run on Android
+
+Start Metro Bundler and launch the app on Android:
+
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
+Or start the Metro bundler manually:
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
+```bash
+npm start
 ```
 
-Then, and every time you update your native dependencies, run:
+---
 
-```sh
-bundle exec pod install
+## 🧪 Testing & Type Checking
+
+To run TypeScript type checks:
+
+```bash
+npx tsc --noEmit
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+To run ESLint:
 
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
+```bash
+npm run lint
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+---
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+## 🔒 Session Management & Privacy
 
-## Step 3: Modify your app
+- Authentication token and state are handled natively by Firebase SDK.
+- User data is saved in device local memory (`AsyncStorage`) under keys tied directly to the logged-in Firebase User UID. Switching accounts dynamically loads that specific user's saved lists and tasks.
 
-Now that you have successfully run the app, let's make changes!
+---
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+## 📄 License
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+This project is created for demonstration and educational purposes. Inspired by Instagram's design system.
