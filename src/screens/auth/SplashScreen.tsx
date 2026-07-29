@@ -38,7 +38,7 @@ export const SplashScreen: React.FC = () => {
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.logoBadge}>
-          <Icon name="instagram" size={48} color={COLORS.textWhite} />
+          <Icon name="check-circle" size={48} color={COLORS.textWhite} />
         </LinearGradient>
 
         <Text style={styles.title}>TodoGram</Text>

@@ -69,14 +69,14 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
           showsVerticalScrollIndicator={false}>
           <View style={styles.topSpace} />
 
-          {/* Instagram Brand Header */}
+          {/* Brand Header */}
           <View style={styles.brandContainer}>
             <LinearGradient
               colors={COLORS.primaryGradient as unknown as string[]}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={styles.brandLogo}>
-              <Icon name="instagram" size={40} color={COLORS.textWhite} />
+              <Icon name="check-circle" size={40} color={COLORS.textWhite} />
             </LinearGradient>
             <Text style={styles.brandTitle}>TodoGram</Text>
             <Text style={styles.brandSub}>Log in to access your todo lists</Text>

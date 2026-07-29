@@ -96,7 +96,7 @@ export const SignUpScreen: React.FC<Props> = ({ navigation }) => {
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={styles.brandLogo}>
-              <Icon name="instagram" size={40} color={COLORS.textWhite} />
+              <Icon name="check-circle" size={40} color={COLORS.textWhite} />
             </LinearGradient>
             <Text style={styles.brandTitle}>TodoGram</Text>
             <Text style={styles.brandSub}>Create an account to get started</Text>

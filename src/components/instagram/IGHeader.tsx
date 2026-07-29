@@ -31,7 +31,7 @@ export const IGHeader: React.FC<IGHeaderProps> = ({
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={styles.logoBadge}>
-              <Icon name="instagram" size={18} color={COLORS.textWhite} />
+              <Icon name="check-circle" size={18} color={COLORS.textWhite} />
             </LinearGradient>
           </View>
         )}
