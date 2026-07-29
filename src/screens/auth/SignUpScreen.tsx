@@ -9,6 +9,7 @@ import {
   ScrollView,
   Alert,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { AuthStackParamList } from '../../navigation/types';
@@ -78,107 +79,112 @@ export const SignUpScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   return (
-    <KeyboardAvoidingView
-      style={styles.flexOne}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <ScrollView
-        contentContainerStyle={styles.scrollContainer}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}>
-        <View style={styles.topSpace} />
+    <SafeAreaView style={styles.safeArea}>
+      <KeyboardAvoidingView
+        style={styles.flexOne}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <ScrollView
+          contentContainerStyle={styles.scrollContainer}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}>
+          <View style={styles.topSpace} />
 
-        {/* Brand Header */}
-        <View style={styles.brandContainer}>
-          <LinearGradient
-            colors={COLORS.primaryGradient as unknown as string[]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            style={styles.brandLogo}>
-            <Icon name="instagram" size={40} color={COLORS.textWhite} />
-          </LinearGradient>
-          <Text style={styles.brandTitle}>TodoGram</Text>
-          <Text style={styles.brandSub}>Create an account to get started</Text>
-        </View>
-
-        {/* Form */}
-        <View style={styles.formContainer}>
-          <IGInput
-            leftIcon="user"
-            placeholder="Full Name"
-            value={name}
-            onChangeText={(txt) => {
-              setName(txt);
-              if (nameError) setNameError(null);
-            }}
-            error={nameError}
-          />
-
-          <IGInput
-            leftIcon="mail"
-            placeholder="Email address"
-            value={email}
-            onChangeText={(txt) => {
-              setEmail(txt);
-              if (emailError) setEmailError(null);
-            }}
-            keyboardType="email-address"
-            autoCapitalize="none"
-            error={emailError}
-          />
-
-          <IGInput
-            leftIcon="lock"
-            placeholder="Password (min 6 chars)"
-            value={password}
-            onChangeText={(txt) => {
-              setPassword(txt);
-              if (passwordError) setPasswordError(null);
-            }}
-            isPassword
-            error={passwordError}
-          />
-
-          <IGInput
-            leftIcon="lock"
-            placeholder="Confirm Password"
-            value={confirmPassword}
-            onChangeText={(txt) => {
-              setConfirmPassword(txt);
-              if (confirmPasswordError) setConfirmPasswordError(null);
-            }}
-            isPassword
-            error={confirmPasswordError}
-          />
-
-          <GradientButton
-            title="Sign Up"
-            onPress={handleSignUp}
-            loading={isLoading}
-            style={styles.signupBtn}
-          />
-        </View>
-
-        <View style={styles.flexOne} />
-
-        {/* Footer Navigation Link */}
-        <View style={styles.footerContainer}>
-          <View style={styles.divider} />
-          <View style={styles.loginRow}>
-            <Text style={styles.alreadyText}>Have an account? </Text>
-            <TouchableOpacity onPress={() => navigation.navigate('Login')}>
-              <Text style={styles.loginLinkText}>Log In.</Text>
-            </TouchableOpacity>
+          {/* Brand Header */}
+          <View style={styles.brandContainer}>
+            <LinearGradient
+              colors={COLORS.primaryGradient as unknown as string[]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={styles.brandLogo}>
+              <Icon name="instagram" size={40} color={COLORS.textWhite} />
+            </LinearGradient>
+            <Text style={styles.brandTitle}>TodoGram</Text>
+            <Text style={styles.brandSub}>Create an account to get started</Text>
           </View>
-        </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+
+          {/* Form */}
+          <View style={styles.formContainer}>
+            <IGInput
+              leftIcon="user"
+              placeholder="Full Name"
+              value={name}
+              onChangeText={(txt) => {
+                setName(txt);
+                if (nameError) setNameError(null);
+              }}
+              error={nameError}
+            />
+
+            <IGInput
+              leftIcon="mail"
+              placeholder="Email address"
+              value={email}
+              onChangeText={(txt) => {
+                setEmail(txt);
+                if (emailError) setEmailError(null);
+              }}
+              keyboardType="email-address"
+              autoCapitalize="none"
+              error={emailError}
+            />
+
+            <IGInput
+              leftIcon="lock"
+              placeholder="Password (min 6 chars)"
+              value={password}
+              onChangeText={(txt) => {
+                setPassword(txt);
+                if (passwordError) setPasswordError(null);
+              }}
+              isPassword
+              error={passwordError}
+            />
+
+            <IGInput
+              leftIcon="lock"
+              placeholder="Confirm Password"
+              value={confirmPassword}
+              onChangeText={(txt) => {
+                setConfirmPassword(txt);
+                if (confirmPasswordError) setConfirmPasswordError(null);
+              }}
+              isPassword
+              error={confirmPasswordError}
+            />
+
+            <GradientButton
+              title="Sign Up"
+              onPress={handleSignUp}
+              loading={isLoading}
+              style={styles.signupBtn}
+            />
+          </View>
+
+          <View style={styles.flexOne} />
+
+          {/* Footer Navigation Link */}
+          <View style={styles.footerContainer}>
+            <View style={styles.divider} />
+            <View style={styles.loginRow}>
+              <Text style={styles.alreadyText}>Have an account? </Text>
+              <TouchableOpacity onPress={() => navigation.navigate('Login')}>
+                <Text style={styles.loginLinkText}>Log In.</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 };
 
 const styles = StyleSheet.create({
-  flexOne: {
+  safeArea: {
     flex: 1,
     backgroundColor: COLORS.background,
+  },
+  flexOne: {
+    flex: 1,
   },
   scrollContainer: {
     flexGrow: 1,
@@ -186,11 +192,11 @@ const styles = StyleSheet.create({
     paddingBottom: SPACING.xl,
   },
   topSpace: {
-    height: 40,
+    height: 10,
   },
   brandContainer: {
     alignItems: 'center',
-    marginBottom: SPACING.xl,
+    marginBottom: SPACING.lg,
   },
   brandLogo: {
     width: 64,
