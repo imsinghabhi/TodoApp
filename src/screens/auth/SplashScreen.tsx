@@ -41,7 +41,7 @@ export const SplashScreen: React.FC = () => {
           <Icon name="check-circle" size={48} color={COLORS.textWhite} />
         </LinearGradient>
 
-        <Text style={styles.title}>TodoGram</Text>
+        <Text style={styles.title}>TaskFlow</Text>
         <Text style={styles.subtitle}>Organize your day, Instagram style</Text>
 
         <ActivityIndicator

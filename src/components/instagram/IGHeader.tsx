@@ -12,7 +12,7 @@ interface IGHeaderProps {
 }
 
 export const IGHeader: React.FC<IGHeaderProps> = ({
-  title = 'TodoGram',
+  title = 'TaskFlow',
   showBack = false,
   onBackPress,
   rightAction,

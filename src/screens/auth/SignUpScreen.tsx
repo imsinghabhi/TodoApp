@@ -98,7 +98,7 @@ export const SignUpScreen: React.FC<Props> = ({ navigation }) => {
               style={styles.brandLogo}>
               <Icon name="check-circle" size={40} color={COLORS.textWhite} />
             </LinearGradient>
-            <Text style={styles.brandTitle}>TodoGram</Text>
+            <Text style={styles.brandTitle}>TaskFlow</Text>
             <Text style={styles.brandSub}>Create an account to get started</Text>
           </View>
 

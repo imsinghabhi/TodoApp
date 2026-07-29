@@ -161,17 +161,17 @@ export const ProfileScreen: React.FC = () => {
           onPress={() => setShowLogoutDialog(true)}
           style={styles.logoutCard}>
           <Icon name="logout" size={20} color={COLORS.danger} />
-          <Text style={styles.logoutText}>Log Out of TodoGram</Text>
+          <Text style={styles.logoutText}>Log Out of TaskFlow</Text>
         </TouchableOpacity>
 
-        <Text style={styles.versionText}>TodoGram App v1.0.0 (RN CLI)</Text>
+        <Text style={styles.versionText}>TaskFlow App v1.0.0 (RN CLI)</Text>
       </ScrollView>
 
       {/* Logout Dialog */}
       <ConfirmDialog
         visible={showLogoutDialog}
         title="Log Out?"
-        message="Are you sure you want to log out of your TodoGram account?"
+        message="Are you sure you want to log out of your TaskFlow account?"
         confirmText="Log Out"
         destructive
         loading={loading}

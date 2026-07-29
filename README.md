@@ -1,4 +1,4 @@
-# 📸 TodoGram - Instagram-Themed Todo Manager App
+# 📸 TaskFlow - Instagram-Themed Todo Manager App
 
 A modern, high-performance **Instagram-themed Todo Manager application** built using **React Native CLI (TypeScript)** (No Expo). Featuring Instagram's clean white aesthetic, gradient buttons, rounded cards, persistent Firebase Email/Password authentication, and offline-first local data persistence with `AsyncStorage`.
 

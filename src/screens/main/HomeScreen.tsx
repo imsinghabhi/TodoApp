@@ -97,7 +97,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Instagram Header with Plus & Search action */}
       <IGHeader
-        title="TodoGram"
+        title="TaskFlow"
         rightAction={
           <View style={styles.headerActions}>
             <TouchableOpacity
